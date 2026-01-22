@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Boolean
 from app.database import Base
 
+
 class User(Base):
     __tablename__ = "users"
     __table_args__ = {"schema": "workspace1"}
@@ -9,3 +10,5 @@ class User(Base):
     email = Column(String, unique=True, index=True, nullable=False)
     hashed_password = Column(String, nullable=False)
     is_active = Column(Boolean, default=True)
+
+    refresh_token = Column(String, nullable=True)
